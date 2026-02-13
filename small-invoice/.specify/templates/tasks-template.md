@@ -20,10 +20,9 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **iOS Project**: `Features/[Feature]/Views/`, `Features/[Feature]/ViewModels/`, `Core/`
+- **Tests**: `Tests/UnitTests/`, `Tests/IntegrationTests/`, `Tests/UITests/`
+- Paths shown below are examples - adjust based on plan.md structure
 
 <!-- 
   ============================================================================
@@ -48,9 +47,10 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Create Xcode project with SwiftUI app template
+- [ ] T002 Setup project folder structure per implementation plan (Features/, Core/, Resources/, Tests/)
+- [ ] T003 [P] Configure SwiftLint for code style enforcement
+- [ ] T004 [P] Setup .gitignore for Xcode/iOS development
 
 ---
 
@@ -62,12 +62,13 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T005 Setup CoreData/SwiftData stack in Core/Data/ with persistence container
+- [ ] T006 [P] Implement data encryption layer using iOS Data Protection APIs
+- [ ] T007 [P] Create base view models and navigation structure
+- [ ] T008 Setup shared UI components library in Core/Views/
+- [ ] T009 Configure logging infrastructure (OSLog/custom logger)
+- [ ] T010 [P] Implement biometric authentication support (Face ID/Touch ID)
+- [ ] T011 Create app-wide theme and styling system
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -81,19 +82,20 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
 
-> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+> **NOTE: Tests can be written after implementation but before feature completion (Pragmatic Testing principle)**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T012 [P] [US1] Unit tests for [ViewModel] in Tests/UnitTests/[Feature]/[ViewModel]Tests.swift
+- [ ] T013 [P] [US1] UI test for [user journey] in Tests/UITests/[Feature]/[Feature]UITests.swift
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T014 [P] [US1] Create [Entity] CoreData model in Core/Data/Models/[Entity]+CoreData.swift
+- [ ] T015 [P] [US1] Create [Entity] repository in Core/Data/Repositories/[Entity]Repository.swift
+- [ ] T016 [US1] Implement [ViewModel] in Features/[Feature]/ViewModels/[ViewModel].swift
+- [ ] T017 [US1] Create [View] SwiftUI view in Features/[Feature]/Views/[View].swift
+- [ ] T018 [US1] Add input validation and error handling in [ViewModel]
+- [ ] T019 [US1] Add accessibility labels and identifiers
+- [ ] T020 [US1] Add logging for user story 1 operations
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -107,15 +109,15 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T021 [P] [US2] Unit tests for [ViewModel] in Tests/UnitTests/[Feature]/[ViewModel]Tests.swift
+- [ ] T022 [P] [US2] UI test for [user journey] in Tests/UITests/[Feature]/[Feature]UITests.swift
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T023 [P] [US2] Create [Entity] CoreData model in Core/Data/Models/[Entity]+CoreData.swift
+- [ ] T024 [US2] Implement [ViewModel] in Features/[Feature]/ViewModels/[ViewModel].swift
+- [ ] T025 [US2] Create [View] SwiftUI view in Features/[Feature]/Views/[View].swift
+- [ ] T026 [US2] Integrate with User Story 1 components (if needed)
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -129,14 +131,14 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T027 [P] [US3] Unit tests for [ViewModel] in Tests/UnitTests/[Feature]/[ViewModel]Tests.swift
+- [ ] T028 [P] [US3] UI test for [user journey] in Tests/UITests/[Feature]/[Feature]UITests.swift
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T029 [P] [US3] Create [Entity] CoreData model in Core/Data/Models/[Entity]+CoreData.swift
+- [ ] T030 [US3] Implement [ViewModel] in Features/[Feature]/ViewModels/[ViewModel].swift
+- [ ] T031 [US3] Create [View] SwiftUI view in Features/[Feature]/Views/[View].swift
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -199,12 +201,12 @@ Examples of foundational tasks (adjust based on your project):
 
 ```bash
 # Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
+Task: "Unit tests for InvoiceViewModel in Tests/UnitTests/Invoice/InvoiceViewModelTests.swift"
+Task: "UI test for create invoice flow in Tests/UITests/Invoice/CreateInvoiceUITests.swift"
 
-# Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+# Launch all data models for User Story 1 together:
+Task: "Create Invoice CoreData model in Core/Data/Models/Invoice+CoreData.swift"
+Task: "Create InvoiceItem CoreData model in Core/Data/Models/InvoiceItem+CoreData.swift"
 ```
 
 ---

@@ -17,21 +17,29 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: Swift 5.9+ (iOS project)
+**Primary Dependencies**: SwiftUI, CoreData/SwiftData, Foundation
+**Storage**: CoreData/SwiftData (local-only, no backend)
+**Testing**: XCTest (unit + UI tests)
+**Target Platform**: iOS 16+ (iPhone & iPad)
+**Project Type**: Mobile (iOS native)
+**Performance Goals**: 60fps UI, <2s app launch on iPhone SE
+**Constraints**: Local storage only, no network calls, offline-first
+**Scale/Scope**: [e.g., 20 screens, 5 core features, single-user app or NEEDS CLARIFICATION]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Verify this feature aligns with Small Invoice iOS Constitution (v1.0.0):
+
+- [ ] **Modular Architecture**: Design maintains layer separation (Presentation/Business/Data/Utilities)
+- [ ] **Local-First Data Integrity**: CoreData/SwiftData usage plan with transaction safety
+- [ ] **Privacy & Security**: No external network calls, data encryption strategy defined
+- [ ] **iOS-Native UX**: Follows HIG, supports accessibility, dark mode, Dynamic Type
+- [ ] **Pragmatic Testing**: Unit tests for logic, UI tests for critical flows planned
+
+**Complexity Justification Required**: If design violates any principle above, document in Complexity Tracking table below.
 
 ## Project Structure
 
@@ -50,45 +58,34 @@ specs/[###-feature]/
 ### Source Code (repository root)
 <!--
   ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
+  for this feature. Expand the structure with real paths and module names.
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
-
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+SmallInvoice/                       # iOS project root
+├── App/
+│   ├── SmallInvoiceApp.swift       # App entry point
+│   └── AppDelegate.swift           # App lifecycle (if needed)
+├── Features/                       # Feature modules
+│   ├── [FeatureName]/
+│   │   ├── Views/                  # SwiftUI views
+│   │   ├── ViewModels/             # Business logic
+│   │   └── Models/                 # Feature-specific models
+├── Core/                           # Shared infrastructure
+│   ├── Data/                       # CoreData/SwiftData stack
+│   │   ├── Models/                 # Data models
+│   │   ├── Repositories/           # Data access
+│   │   └── Migrations/             # Schema versions
+│   ├── Services/                   # Business services
+│   ├── Utils/                      # Helpers, extensions
+│   └── Security/                   # Encryption, keychain
+├── Resources/                      # Assets, localizations
+│   ├── Assets.xcassets/
+│   └── Localizable.strings
+└── Tests/
+    ├── UnitTests/                  # Business logic tests
+    ├── IntegrationTests/           # Data layer tests
+    └── UITests/                    # Critical flow tests
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real
